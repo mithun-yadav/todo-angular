@@ -1,0 +1,48 @@
+.container {
+  max-width: 420px;
+  margin: 2rem auto;
+  font-family: system-ui, sans-serif;
+}
+.add {
+  display: flex;
+  gap: 0.5rem;
+}
+.add input {
+  flex: 1;
+  padding: 0.5rem;
+}
+.filters {
+  margin: 1rem 0;
+  display: flex;
+  gap: 0.5rem;
+}
+.filters .active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #eee;
+}
+li span {
+  flex: 1;
+  cursor: text;
+}
+li.done span {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+.edit {
+  flex: 1;
+  padding: 0.25rem;
+}
+.empty {
+  color: #999;
+}

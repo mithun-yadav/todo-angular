@@ -1,0 +1,42 @@
+<div class="container">
+  <h1>Todos</h1>
+
+  <div class="add">
+    <input #newTodo placeholder="What needs doing?" (keyup.enter)="add(newTodo)" />
+    <button (click)="add(newTodo)">Add</button>
+  </div>
+
+  <div class="filters">
+    @for (f of filters; track f) {
+      <button [class.active]="service.filter() === f" (click)="service.setFilter(f)">
+        {{ f }}
+      </button>
+    }
+  </div>
+
+  <ul>
+    @for (todo of service.filtered(); track todo.id) {
+      <li [class.done]="todo.completed">
+        <input type="checkbox" [checked]="todo.completed" (change)="service.toggle(todo.id)" />
+
+        @if (editingId() === todo.id) {
+          <input
+            class="edit"
+            #editInput
+            [value]="todo.title"
+            (keyup.enter)="saveEdit(todo.id, editInput.value)"
+            (keyup.escape)="cancelEdit()"
+            (blur)="saveEdit(todo.id, editInput.value)"
+          />
+        } @else {
+          <span (dblclick)="startEdit(todo.id)">{{ todo.title }}</span>
+          <button (click)="service.remove(todo.id)">✕</button>
+        }
+      </li>
+    } @empty {
+      <li class="empty">Nothing here.</li>
+    }
+  </ul>
+
+  <p>{{ service.remaining() }} item(s) left</p>
+</div>

@@ -1,0 +1,35 @@
+<div class="wrap">
+    <a routerLink="/products">← Back</a>
+    <h1>{{ isEdit() ? 'Edit' : 'New' }} product</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>Title
+            <input formControlName="title" />
+        </label>
+        @if (invalid('title')) { <small class="err">Title required (min 3 chars)</small> }
+
+        <label>Description
+            <textarea formControlName="description"></textarea>
+        </label>
+
+        <label>Price
+            <input type="number" formControlName="price" />
+        </label>
+        @if (invalid('price')) { <small class="err">Price must be at least 1</small> }
+
+        <label>Category
+            <input formControlName="category" />
+        </label>
+        @if (invalid('category')) { <small class="err">Category required</small> }
+
+        <label>Stock
+            <input type="number" formControlName="stock" />
+        </label>
+
+        @if (error()) { <p class="err">{{ error() }}</p> }
+
+        <button type="submit" [disabled]="saving()">
+            {{ saving() ? 'Saving…' : (isEdit() ? 'Update' : 'Create') }}
+        </button>
+    </form>
+</div>

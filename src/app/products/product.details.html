@@ -1,0 +1,10 @@
+<div class="wrap">
+    <a routerLink="/products">← Back</a>
+    <h1>{{ product().title }}</h1>
+    <img [src]="product().thumbnail" [alt]="product().title" width="200" />
+    <p>{{ product().description }}</p>
+    <p><b>{{ product().price | currency }}</b> · {{ product().category }} · Stock: {{ product().stock }}</p>
+
+    <a [routerLink]="['/products', product().id, 'edit']">Edit</a>
+    <button (click)="remove()">Delete</button>
+</div>

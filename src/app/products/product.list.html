@@ -1,0 +1,48 @@
+<div class="wrap">
+    <div class="head">
+        <h1>Products</h1>
+        <a routerLink="/products/new">+ New product</a>
+    </div>
+
+    <input #s placeholder="Search products…" (input)="onSearch(s.value)" />
+
+    @if (error()) { <p class="err">{{ error() }}</p> }
+
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (p of products(); track p.id) {
+            <tr>
+                <td><img [src]="p.thumbnail" [alt]="p.title" width="48" /></td>
+                <td><a [routerLink]="['/products', p.id]">{{ p.title }}</a></td>
+                <td>{{ p.category }}</td>
+                <td>{{ p.price | currency }}</td>
+                <td>{{ p.stock }}</td>
+                <td>
+                    <a [routerLink]="['/products', p.id, 'edit']">Edit</a>
+                    <button (click)="remove(p.id)">Delete</button>
+                </td>
+            </tr>
+            } @empty {
+            <tr>
+                <td colspan="6">No products found.</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="pager">
+        <button [disabled]="query().page === 0" (click)="goTo(query().page - 1)">Prev</button>
+        <span>Page {{ query().page + 1 }} / {{ totalPages() }}</span>
+        <button [disabled]="query().page + 1 >= totalPages()" (click)="goTo(query().page + 1)">Next</button>
+    </div>
+</div>

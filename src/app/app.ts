@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { LoadingServices } from './core/loading.service.ts';
-import { TodoList } from './todo-list/todo-list';
+import { LoadingServices } from './core/loading.service';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +12,7 @@ import { TodoList } from './todo-list/todo-list';
       <a routerLink="/products" routerLinkActive="active">Products</a>
     </nav>
     @if (loader.loading()) {
-      <div class="loading">Loading...</div>
+      <div class="loading" role="status">Loading...</div>
     }
     <router-outlet />
   `,
@@ -21,7 +20,7 @@ import { TodoList } from './todo-list/todo-list';
     .active {
       font-weight: bold;
     }
-    .bar {
+    .loading {
       background: #4f46e5;
       color: #fff;
       text-align: center;

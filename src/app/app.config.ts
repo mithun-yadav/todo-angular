@@ -8,7 +8,7 @@ import { errorInterceptor } from './core/error.interceptor';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([loadingInterceptor, errorInterceptor])),
   ],
 };

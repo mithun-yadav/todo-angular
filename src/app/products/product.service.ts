@@ -1,4 +1,3 @@
-import { ProductPayload, ProductResponse } from './product.model';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -22,7 +21,7 @@ export class ProductService {
     return this.http.get<Product>(`${this.base}/${id}`);
   }
   create(body: ProductPayload): Observable<Product> {
-    this.http.post<Product>(`${this.base}/add`, body);
+    return this.http.post<Product>(`${this.base}/add`, body);
   }
   update(id: number, body: Partial<ProductPayload>): Observable<Product> {
     return this.http.put<Product>(`${this.base}/${id}`, body);

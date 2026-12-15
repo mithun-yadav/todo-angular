@@ -8,7 +8,7 @@ import { ProductService } from './product.service';
   selector: 'app-product-details',
   standalone: true,
   imports: [RouterLink, CurrencyPipe],
-  templateUrl: './product-details.html',
+  templateUrl: './product.details.html',
 })
 export class ProductDetails {
   product = input.required<Product>();

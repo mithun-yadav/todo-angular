@@ -10,7 +10,7 @@ import { ProductService } from './product.service';
   selector: 'app-product-list',
   standalone: true,
   imports: [RouterLink, CurrencyPipe],
-  templateUrl: './product-list.html',
+  templateUrl: './product.list.html',
 })
 export class ProductList {
   private service = inject(ProductService);

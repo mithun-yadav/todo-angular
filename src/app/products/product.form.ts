@@ -1,18 +1,19 @@
 import { Router, RouterLink } from '@angular/router';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
-import { FromBuilder, ReactiveFormModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
+import { ProductPayload } from './product.model';
 import { ProductService } from './product.service';
 
 @Component({
   selector: 'app-product-form',
-  standalone: 'true',
-  imports: [ReactiveFormModule, RouterLink],
-  templateUrl: './product-form.html',
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink],
+  templateUrl: './product.form.html',
 })
 export class ProductForm implements OnInit {
   id = input<string>();
-  private fb = inject(FromBuilder);
+  private fb = inject(FormBuilder);
   private service = inject(ProductService);
   private router = inject(Router);
 
@@ -38,14 +39,14 @@ export class ProductForm implements OnInit {
     }
   }
 
-  invalid(name: string) {
-    const c = this.form.get(name);
-    return c.invalid && (c.touched || c.dirty);
+  invalid(name: keyof ProductPayload) {
+    const control = this.form.controls[name];
+    return control.invalid && (control.touched || control.dirty);
   }
 
   submit() {
     if (this.form.invalid) {
-      this.form.markAllTouched();
+      this.form.markAllAsTouched();
       return;
     }
     this.saving.set(true);
